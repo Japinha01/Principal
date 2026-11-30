@@ -1,6 +1,6 @@
-# japax01.com.br
+# JapaX · japax01.com.br
 
-Meu site pessoal: o ponto de entrada para tudo que eu construo, com portfólio, produto, jogos e a Guilda.
+Site oficial da **JapaX**, a marca de software de Gabriel Lima: produtos, jogos, serviços de automação e as páginas legais (privacidade, termos, contato) usadas como referência em cadastros como o OAuth do Google.
 
 ![Portfólio](portfolio/og.jpg)
 
@@ -10,7 +10,11 @@ Meu site pessoal: o ponto de entrada para tudo que eu construo, com portfólio, 
 
 | Caminho | O que é |
 |---|---|
-| `/` | Página inicial: um cartão para cada projeto |
+| `/` | Página inicial da JapaX: produtos (Motor DUAM, Guilda), serviços, sobre e contato |
+| `/contato/` | Contato (suporte, projetos, privacidade) |
+| `/privacidade/` | Política de Privacidade geral (LGPD + Google API Services) |
+| `/termos/` | Termos de Uso |
+| `/assets/` | Logos e ícones da JapaX (claro e escuro) e o CSS compartilhado |
 | `/portfolio` | Portfólio de automação e sistemas: projetos em destaque, produtos, front-end e stack |
 | `/streammarker` | Página de venda do **StreamMarker Pro** (PT/EN), produto desktop para streamers |
 | `/game` | **Fundição 7**, jogo 3D de fábrica (Three.js, PWA). Código em [Fundicao7](https://github.com/Japinha01/Fundicao7) |
