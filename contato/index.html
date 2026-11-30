@@ -35,6 +35,7 @@
   .direct { margin: 32px 0 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
   .direct strong { font-family: var(--display); font-size: 1.2rem; word-break: break-all; }
   .direct p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .wa-direct { margin: 8px 0 24px; border-color: rgba(37,211,102,0.45); }
   .copy-ok { color: var(--coral-brand); font-size: 13px; margin-left: 8px; opacity: 0; transition: opacity .2s; }
   .copy-ok.show { opacity: 1; }
   .faq { padding: 24px 0 48px; max-width: 760px; }
@@ -68,31 +69,39 @@
   <section class="contact-hero">
     <span class="kicker">Contato</span>
     <h1>Fale com a <span class="grad-text">JapaX</span></h1>
-    <p>Suporte de produto, proposta de projeto ou pedido sobre seus dados: escolha o assunto e o e-mail já abre preenchido. Respondemos em até 2 dias úteis.</p>
+    <p>O jeito mais rápido é pelo WhatsApp. Escolha o assunto e a conversa já abre com a mensagem pronta.</p>
   </section>
 
+  <div class="direct wa-direct">
+    <div>
+      <strong>(62) 98578-4985</strong>
+      <p>WhatsApp oficial da JapaX · Responsável: Gabriel Lima · Brasil</p>
+    </div>
+    <a class="btn btn-wa" href="https://wa.me/5562985784985?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20JapaX." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg> Chamar no WhatsApp</a>
+  </div>
+
   <div class="contact-grid">
-    <a class="c-card" href="mailto:gabrieloliveiralima.oficial@gmail.com?subject=Suporte%20de%20produto">
+    <a class="c-card" href="https://wa.me/5562985784985?text=Ol%C3%A1%21%20Preciso%20de%20suporte%20com%20um%20produto%20da%20JapaX." target="_blank" rel="noopener">
       <h2>Suporte de produto</h2>
       <p>Dúvidas sobre o Motor DUAM ou a Guilda, acesso à conta, cobranças e reembolsos.</p>
-      <span>Abrir e-mail →</span>
+      <span>Abrir WhatsApp →</span>
     </a>
-    <a class="c-card" href="mailto:gabrieloliveiralima.oficial@gmail.com?subject=Projeto%20sob%20medida">
+    <a class="c-card" href="https://wa.me/5562985784985?text=Ol%C3%A1%21%20Quero%20conversar%20sobre%20um%20projeto%20sob%20medida." target="_blank" rel="noopener">
       <h2>Projeto sob medida</h2>
       <p>Automações, integrações, bots e sites. Conte o que precisa e o prazo que você tem em mente.</p>
-      <span>Abrir e-mail →</span>
+      <span>Abrir WhatsApp →</span>
     </a>
-    <a class="c-card" href="mailto:gabrieloliveiralima.oficial@gmail.com?subject=Privacidade%20e%20dados">
+    <a class="c-card" href="https://wa.me/5562985784985?text=Ol%C3%A1%21%20Tenho%20um%20pedido%20sobre%20os%20meus%20dados%20pessoais." target="_blank" rel="noopener">
       <h2>Privacidade e dados</h2>
-      <p>Acesso, correção ou exclusão dos seus dados pessoais, conforme a <a href="/privacidade/" style="color:inherit">Política de Privacidade</a>.</p>
-      <span>Abrir e-mail →</span>
+      <p>Acesso, correção ou exclusão dos seus dados pessoais, conforme a Política de Privacidade.</p>
+      <span>Abrir WhatsApp →</span>
     </a>
   </div>
 
   <div class="direct">
     <div>
-      <strong id="mail">gabrieloliveiralima.oficial@gmail.com</strong>
-      <p>E-mail oficial da JapaX · Responsável: Gabriel Lima · Brasil</p>
+      <strong>gabrieloliveiralima.oficial@gmail.com</strong>
+      <p>Prefere e-mail? Respondemos em até 2 dias úteis.</p>
     </div>
     <div>
       <button class="btn btn-ghost" id="copy" type="button">Copiar e-mail</button><span class="copy-ok" id="copyOk">Copiado!</span>
@@ -101,10 +110,10 @@
 
   <section class="faq">
     <h2>Perguntas frequentes</h2>
-    <details><summary>Não consigo acessar minha conta. E agora?</summary><p>Escreva para o suporte a partir do e-mail cadastrado, dizendo qual produto você usa. Ajudamos a recuperar o acesso.</p></details>
+    <details><summary>Não consigo acessar minha conta. E agora?</summary><p>Chame no WhatsApp dizendo qual produto você usa e o e-mail cadastrado. Ajudamos a recuperar o acesso.</p></details>
     <details><summary>Posso pedir reembolso?</summary><p>Sim. Compras feitas pela internet podem ser canceladas em até 7 dias, conforme o Código de Defesa do Consumidor. Veja os <a href="/termos/">Termos de Uso</a>.</p></details>
-    <details><summary>Como excluo minha conta e meus dados?</summary><p>Envie um e-mail pelo cartão "Privacidade e dados" a partir do endereço da sua conta. A exclusão é feita em até 15 dias.</p></details>
-    <details><summary>Vocês fazem projetos para empresas?</summary><p>Sim. Veja exemplos no <a href="/portfolio">portfólio</a> e mande uma mensagem pelo cartão "Projeto sob medida".</p></details>
+    <details><summary>Como excluo minha conta e meus dados?</summary><p>Peça pelo cartão "Privacidade e dados" ou por e-mail, a partir do endereço da sua conta. A exclusão é feita em até 15 dias. Detalhes na <a href="/privacidade/">Política de Privacidade</a>.</p></details>
+    <details><summary>Vocês fazem projetos para empresas?</summary><p>Sim. Veja exemplos no <a href="/portfolio">portfólio</a> e chame pelo cartão "Projeto sob medida".</p></details>
   </section>
 </div>
 <script>
@@ -151,6 +160,8 @@
     </div>
   </div>
 </footer>
+
+<a class="wa-float" href="https://wa.me/5562985784985?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20JapaX." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg><span>WhatsApp</span></a>
 
 <script>
   const h = document.getElementById('siteHeader');
