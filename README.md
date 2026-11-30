@@ -10,7 +10,7 @@ Site oficial da **JapaX**, a marca de software de Gabriel Lima: produtos, jogos,
 
 | Caminho | O que é |
 |---|---|
-| `/` | Página inicial da JapaX: produtos, serviços, sobre e contato |
+| `/` | Página inicial da JapaX: produtos (Motor DUAM, Guilda), serviços, sobre e contato |
 | `/contato/` | Contato (suporte, projetos, privacidade) |
 | `/privacidade/` | Política de Privacidade geral (LGPD + Google API Services) |
 | `/termos/` | Termos de Uso |
