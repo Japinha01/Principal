@@ -4,11 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JapaX — software, automação e jogos</title>
-<meta name="description" content="JapaX é o estúdio de software de Gabriel Lima: StreamMarker Pro, Guilda, os jogos Fundição 7 e Sina, e automações sob medida para empresas.">
+<meta name="description" content="JAPAX é o estúdio de software de Gabriel Lima: StreamMarker Pro, Guilda, os jogos Fundição 7 e Sina, e automações sob medida para empresas.">
 <link rel="canonical" href="https://japax01.com.br/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#0E0C16">
-<link rel="icon" href="/assets/japax-mark.svg" type="image/svg+xml">
+<meta name="theme-color" content="#14112A">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -42,7 +41,7 @@
       "@id": "https://japax01.com.br/#org",
       "name": "JapaX",
       "url": "https://japax01.com.br/",
-      "logo": "https://japax01.com.br/assets/japax-icon-512.png",
+      "logo": "https://japax01.com.br/assets/japax-icone-escuro.png",
       "email": "gabrieloliveiralima.oficial@gmail.com",
       "founder": { "@id": "https://japax01.com.br/#gabriel" },
       "sameAs": ["https://github.com/Japinha01"]
@@ -59,19 +58,19 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
   /* ---------- hero ---------- */
   .hero { position: relative; padding: 88px 0 64px; overflow: hidden; }
   .hero::before {
     content: ""; position: absolute; inset: -40% -10% auto auto; width: 720px; height: 720px;
-    background: radial-gradient(closest-side, rgba(139,124,246,0.28), transparent 70%);
+    background: radial-gradient(closest-side, rgba(255,90,95,0.22), transparent 70%);
     pointer-events: none;
   }
   .hero::after {
     content: ""; position: absolute; left: -200px; bottom: -320px; width: 620px; height: 620px;
-    background: radial-gradient(closest-side, rgba(45,212,180,0.14), transparent 70%);
+    background: radial-gradient(closest-side, rgba(255,209,102,0.10), transparent 70%);
     pointer-events: none;
   }
   .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
@@ -79,12 +78,12 @@
     display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;
     background: var(--surface-2); border: 1px solid var(--line); padding: 6px 14px; border-radius: 100px; margin-bottom: 22px;
   }
-  .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px var(--teal); }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 10px var(--yellow); }
   .hero h1 { font-size: clamp(2.3rem, 5.4vw, 3.7rem); font-weight: 800; }
   .hero p.lead { margin-top: 18px; color: var(--muted); font-size: 1.07rem; max-width: 520px; }
   .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-  .hero-art { position: relative; aspect-ratio: 1; max-width: 400px; justify-self: end; width: 100%; }
-  .hero-art img.mark { width: 100%; height: 100%; filter: drop-shadow(0 30px 60px rgba(139,124,246,0.35)); }
+  .hero-art { position: relative; aspect-ratio: 1; max-width: 300px; justify-self: end; width: 100%; }
+  .hero-art img.mark { width: 100%; height: 100%; filter: drop-shadow(0 30px 60px rgba(255,90,95,0.35)); }
   .hero-stats { display: flex; gap: 28px; margin-top: 40px; flex-wrap: wrap; }
   .hero-stats div { font-size: 13px; color: var(--muted); }
   .hero-stats strong { display: block; font-family: var(--display); font-size: 1.5rem; color: var(--ink); }
@@ -103,7 +102,7 @@
     transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
   }
   .product:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 20px 40px -24px var(--accent); }
-  .product img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .product img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--bg); }
   .product-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .product-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .product h3 { font-size: 1.3rem; font-weight: 800; }
@@ -125,9 +124,9 @@
   .service { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
   .service .ico {
     width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 16px;
-    background: var(--violet-soft); color: var(--violet);
+    background: var(--coral-soft); color: var(--coral-brand);
   }
-  .service:nth-child(2) .ico { background: var(--teal-soft); color: var(--teal); }
+  .service:nth-child(2) .ico { background: var(--teal-soft); color: var(--coral-brand); }
   .service:nth-child(3) .ico { background: var(--coral-soft); color: var(--coral); }
   .service h3 { font-size: 1.1rem; margin-bottom: 8px; }
   .service p { color: var(--muted); font-size: 0.94rem; }
@@ -142,14 +141,14 @@
   .facts dl { display: grid; grid-template-columns: auto 1fr; }
   .facts dt, .facts dd { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
   .facts dt { color: var(--muted); padding-right: 20px; }
-  .facts dd { text-align: right; font-weight: 500; }
+  .facts dd { text-align: right; font-weight: 500; overflow-wrap: anywhere; min-width: 0; }
   .facts dt:last-of-type, .facts dd:last-of-type { border-bottom: 0; }
-  .facts a { color: var(--teal); text-decoration: none; }
+  .facts a { color: var(--coral-brand); text-decoration: none; }
 
   /* ---------- cta ---------- */
   .cta {
     position: relative; overflow: hidden; border-radius: 24px; padding: 48px 40px;
-    background: linear-gradient(135deg, rgba(139,124,246,0.22), rgba(45,212,180,0.12)), var(--surface);
+    background: linear-gradient(135deg, rgba(255,90,95,0.20), rgba(255,209,102,0.08)), var(--surface);
     border: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
   }
   .cta h2 { max-width: 560px; }
@@ -161,8 +160,8 @@
 <header class="site-header" id="siteHeader">
   <div class="wrap">
     <a class="logo" href="/" aria-label="JapaX, página inicial">
-      <img src="/assets/japax-mark.svg" alt="" width="34" height="34">
-      <span>Japa<b class="grad-text">X</b></span>
+      <img src="/assets/japax-icone-escuro.png" alt="" width="34" height="34">
+      <span>JAPA<b class="grad-text">X</b></span>
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#produtos">Produtos</a>
@@ -192,7 +191,7 @@
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <img class="mark" src="/assets/japax-mark.svg" alt="">
+        <img class="mark" src="/assets/japax-icone-escuro.png" alt="" width="192" height="192">
       </div>
     </div>
   </section>
@@ -309,7 +308,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-about">
-        <a class="logo" href="/"><img src="/assets/japax-mark.svg" alt="" width="30" height="30"><span>Japa<b class="grad-text">X</b></span></a>
+        <a class="logo" href="/"><img src="/assets/japax-icone-escuro.png" alt="" width="30" height="30"><span>JAPA<b class="grad-text">X</b></span></a>
         <p>Software, automação e jogos, feitos no Brasil.</p>
       </div>
       <div>
