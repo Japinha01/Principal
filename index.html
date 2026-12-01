@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JapaX — software e automação</title>
-<meta name="description" content="JapaX é a marca de software de Gabriel Lima: Motor DUAM, Guilda e automações sob medida para empresas.">
+<meta name="description" content="JapaX é a marca de software de Gabriel Lima: Motor DUAM, Guilda, JapaX Central e automações sob medida para empresas.">
 <link rel="canonical" href="https://japax01.com.br/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#14112A">
@@ -95,7 +95,8 @@
   }
 
   /* ---------- produtos ---------- */
-  .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 1000px) { .products { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 760px) { .products { grid-template-columns: 1fr; } }
   .product {
     display: flex; flex-direction: column; text-decoration: none; color: var(--ink);
@@ -221,6 +222,14 @@
             <span class="more">Abrir a Guilda →</span>
           </div>
         </a>
+        <a class="product p-teal" href="https://central.japax01.com.br">
+          <img src="/img/central-thumb.jpg" alt="Página do JapaX Central com o painel de métricas do YouTube" loading="lazy" width="800" height="450">
+          <div class="product-body">
+            <div class="product-top"><h3>JapaX Central</h3><span class="tag">Criadores</span></div>
+            <p>Seu YouTube e seu Instagram num painel só. Métricas em linguagem simples, público por cidade, retenção, comentários, envio e agendamento de vídeos, mídia kit e conexão com o Claude.</p>
+            <span class="more">Testar grátis por 30 dias →</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -302,6 +311,7 @@
         <ul>
           <li><a href="https://duam.japax01.com.br">Motor DUAM</a></li>
           <li><a href="/guilda">Guilda</a></li>
+          <li><a href="https://central.japax01.com.br">JapaX Central</a></li>
         </ul>
       </div>
       <div>
