@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JapaX — software e automação</title>
-<meta name="description" content="JapaX é a marca de software de Gabriel Lima: Motor DUAM, Guilda e automações sob medida para empresas.">
+<meta name="description" content="JapaX é a marca de software de Gabriel Lima: Motor DUAM, Guilda, JapaX Central e automações sob medida para empresas.">
 <link rel="canonical" href="https://japax01.com.br/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#14112A">
@@ -95,7 +95,8 @@
   }
 
   /* ---------- produtos ---------- */
-  .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 1000px) { .products { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 760px) { .products { grid-template-columns: 1fr; } }
   .product {
     display: flex; flex-direction: column; text-decoration: none; color: var(--ink);
@@ -113,6 +114,14 @@
     white-space: nowrap;
   }
   .product p { color: var(--muted); font-size: 0.95rem; }
+  .product-cover {
+    aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; gap: 14px;
+    border-bottom: 1px solid var(--line);
+    background: radial-gradient(circle at 30% 20%, var(--accent-soft), transparent 60%), linear-gradient(135deg, #2A2452, #1A1633);
+  }
+  .product-cover img { width: 64px; height: 64px; aspect-ratio: auto; border: 0; background: none; }
+  .product-cover span { font-family: var(--display); font-weight: 800; font-size: 1.7rem; color: #FFF4EC; letter-spacing: -0.01em; }
+  .product-cover b { color: var(--accent); }
   .product .more { margin-top: auto; padding-top: 8px; font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--accent); }
   .p-violet { --accent: var(--violet); --accent-soft: var(--violet-soft); }
   .p-teal { --accent: var(--teal); --accent-soft: var(--teal-soft); }
@@ -221,6 +230,17 @@
             <span class="more">Abrir a Guilda →</span>
           </div>
         </a>
+        <a class="product p-teal" href="/contato/">
+          <div class="product-cover" role="img" aria-label="JapaX Central">
+            <img src="/assets/japax-icone-escuro.png" alt="" width="64" height="64">
+            <span>JapaX <b>Central</b></span>
+          </div>
+          <div class="product-body">
+            <div class="product-top"><h3>JapaX Central</h3><span class="tag">Em breve</span></div>
+            <p>O painel que reúne os programas da JapaX num só lugar: um acesso, todos os produtos e o status de cada automação.</p>
+            <span class="more">Quero saber mais →</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -302,6 +322,7 @@
         <ul>
           <li><a href="https://duam.japax01.com.br">Motor DUAM</a></li>
           <li><a href="/guilda">Guilda</a></li>
+          <li><a href="/contato/">JapaX Central</a></li>
         </ul>
       </div>
       <div>
