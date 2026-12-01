@@ -114,14 +114,6 @@
     white-space: nowrap;
   }
   .product p { color: var(--muted); font-size: 0.95rem; }
-  .product-cover {
-    aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; gap: 14px;
-    border-bottom: 1px solid var(--line);
-    background: radial-gradient(circle at 30% 20%, var(--accent-soft), transparent 60%), linear-gradient(135deg, #2A2452, #1A1633);
-  }
-  .product-cover img { width: 64px; height: 64px; aspect-ratio: auto; border: 0; background: none; }
-  .product-cover span { font-family: var(--display); font-weight: 800; font-size: 1.7rem; color: #FFF4EC; letter-spacing: -0.01em; }
-  .product-cover b { color: var(--accent); }
   .product .more { margin-top: auto; padding-top: 8px; font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--accent); }
   .p-violet { --accent: var(--violet); --accent-soft: var(--violet-soft); }
   .p-teal { --accent: var(--teal); --accent-soft: var(--teal-soft); }
@@ -231,10 +223,7 @@
           </div>
         </a>
         <a class="product p-teal" href="https://central.japax01.com.br">
-          <div class="product-cover" role="img" aria-label="JapaX Central">
-            <img src="/assets/japax-icone-escuro.png" alt="" width="64" height="64">
-            <span>JapaX <b>Central</b></span>
-          </div>
+          <img src="https://central.japax01.com.br/apresentacao/painel.webp" alt="Painel do JapaX Central com as métricas do canal do YouTube" loading="lazy" width="800" height="450">
           <div class="product-body">
             <div class="product-top"><h3>JapaX Central</h3><span class="tag">Criadores</span></div>
             <p>Seu YouTube e seu Instagram num painel só. Métricas em linguagem simples, público por cidade, retenção, comentários, envio e agendamento de vídeos, mídia kit e conexão com o Claude.</p>
