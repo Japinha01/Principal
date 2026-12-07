@@ -55,7 +55,8 @@
   /* mural */
   .mural{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:36px}
   .slot{border-radius:16px;padding:18px 16px;min-height:124px;display:flex;flex-direction:column;justify-content:space-between}
-  .slot .n{font-family:"Anton";font-size:34px;line-height:1}
+  .slot .n{font-family:"Anton";font-size:34px;line-height:1;white-space:nowrap}
+  .slot.secret .n{font-size:28px}
   .slot.full{background:var(--paper);color:var(--ink)}
   .slot.full b{font-size:19px;display:block;margin-top:14px;line-height:1.2}
   .slot.full span{font-size:14px;opacity:.75}
@@ -76,6 +77,28 @@
 
   footer{padding:40px 0 60px;font-size:15px;opacity:.75}
 
+  /* parallax */
+  body{overflow-x:hidden}
+  .hero{position:relative;overflow:hidden;margin:0 -22px;padding-left:22px;padding-right:22px}
+  .px{will-change:transform}
+  .ghost{position:absolute;left:50%;top:40px;width:min(620px,92%);height:88%;margin-left:calc(min(620px,92%) / -2);
+         border-radius:26px;background:var(--teal2);transform:rotate(5deg);z-index:0}
+  .ghost::after{content:"";position:absolute;left:24px;right:24px;top:62%;border-top:4px dashed rgba(246,236,217,.18)}
+  .outline10{position:absolute;right:-4vw;top:-20px;font-family:"Anton";font-size:clamp(260px,55vw,560px);line-height:.8;
+             color:transparent;-webkit-text-stroke:2px rgba(242,160,61,.22);z-index:0;pointer-events:none;user-select:none}
+  .hero .ticket{z-index:1}
+  .mural-wrap{position:relative}
+
+  /* membro confidencial */
+  .slot.secret{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+  .slot.secret .bars{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+  .slot.secret .bars i{display:block;height:14px;border-radius:3px;background:rgba(246,236,217,.85)}
+  .slot.secret .bars i:nth-child(2){width:62%}
+  .slot.secret span{font-size:14px;opacity:.75;margin-top:8px;display:block}
+  .slot.secret .head{display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .slot.secret .seal{transform:rotate(8deg);border:2px solid var(--tang);color:var(--tang);
+                     font-family:"Anton";font-size:12px;letter-spacing:.05em;padding:2px 6px;border-radius:5px;white-space:nowrap}
+
   @media (min-width:760px){
     .ticket{padding:52px 48px 0}
     .stub{margin:40px -48px 0;padding:30px 48px 38px}
@@ -83,7 +106,7 @@
     .slot{min-height:150px;padding:20px 18px}
     .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
   }
-  @media (prefers-reduced-motion:reduce){ .dots i{transition:none} html{scroll-behavior:auto} }
+  @media (prefers-reduced-motion:reduce){ .dots i{transition:none} html{scroll-behavior:auto} .px{transform:none!important} }
 </style>
 </head>
 <body>
@@ -98,9 +121,10 @@ const CICLO = {
   vagas: 10
 };
 const MEMBROS = [
-  // { empresa: "Nome da empresa", segmento: "Contabilidade", entrou: "2026-12-10" },
+  // { empresa: "Nome da empresa", segmento: "Contabilidade" },
+  // { confidencial: true, segmento: "Contabilidade" },   <- membro que prefere não aparecer
 ];
-const WHATS = "5562985784985";
+const WHATS = "5562984216704";
 /* ===================================================== */
 </script>
 
@@ -112,7 +136,9 @@ const WHATS = "5562985784985";
 
   <main>
     <div class="hero">
-      <div class="ticket">
+      <div class="outline10 px" data-speed="-0.18" aria-hidden="true">10</div>
+      <div class="ghost px" data-speed="0.32" aria-hidden="true"></div>
+      <div class="ticket px" data-speed="0.12" data-rot="-2">
         <div class="meta"><span>Convite pessoal e intransferível</span><span id="ciclo"></span></div>
         <h1 class="disp">Os 10<br>da JapaX</h1>
         <p class="lead">Um grupo fechado de 10 empresas que vão parar de fazer tudo na mão.</p>
@@ -120,7 +146,7 @@ const WHATS = "5562985784985";
         <p class="count" id="count" aria-live="polite"></p>
         <div class="stub">
           <a class="btn" id="cta" href="#">Garantir minha vaga</a>
-          <small>Conversa direta comigo no WhatsApp: (62) 98578-4985</small>
+          <small>WhatsApp oficial da JapaX: (62) 98421-6704</small>
         </div>
       </div>
     </div>
@@ -150,7 +176,7 @@ const WHATS = "5562985784985";
     <section class="blk closing" style="margin:0 -22px;padding-left:22px;padding-right:22px;border-radius:28px 28px 0 0">
       <div class="two">
         <div>
-          <div class="disp big10">10</div>
+          <div class="disp big10 px" data-speed="-0.12">10</div>
           <p class="sub" id="restam2" style="font-size:22px;font-weight:600"></p>
         </div>
         <div>
@@ -164,7 +190,7 @@ const WHATS = "5562985784985";
           <p style="margin-top:32px"><a class="btn" id="cta2" href="#">Garantir minha vaga</a></p>
         </div>
       </div>
-      <footer>JapaX por Gabriel Lima, Aparecida de Goiânia (GO). <a href="mailto:gabrieloliveiralima.oficial@gmail.com">gabrieloliveiralima.oficial@gmail.com</a></footer>
+      <footer>JapaX por Gabriel Lima, Aparecida de Goiânia (GO). <a href="mailto:gabriel@japax01.com.br">gabriel@japax01.com.br</a></footer>
     </section>
   </main>
 </div>
@@ -206,9 +232,31 @@ const WHATS = "5562985784985";
   const mural = document.getElementById("mural");
   for (let i = 0; i < total; i++) {
     const m = MEMBROS[i], n = String(i + 1).padStart(2, "0");
-    mural.insertAdjacentHTML("beforeend", m
-      ? `<div class="slot full"><div class="n">Nº ${n}</div><div><b>${m.empresa}</b><span>${m.segmento || ""}</span></div></div>`
-      : `<div class="slot open"><div class="n">Nº ${n}</div><b>${encerrado ? "Fechada" : "Vaga aberta"}</b></div>`);
+    const esc = t => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    let html;
+    if (!m) html = `<div class="slot open"><div class="n">Nº ${n}</div><b>${encerrado ? "Fechada" : "Vaga aberta"}</b></div>`;
+    else if (m.confidencial) html = `<div class="slot secret" aria-label="Membro nº ${n}, empresa confidencial"><div class="head"><div class="n">Nº ${n}</div><div class="seal">Confidencial</div></div><div><div class="bars" aria-hidden="true"><i></i><i></i></div><span>${esc(m.segmento) || "Empresa confidencial"}</span></div></div>`;
+    else html = `<div class="slot full"><div class="n">Nº ${n}</div><div><b>${esc(m.empresa)}</b><span>${esc(m.segmento)}</span></div></div>`;
+    mural.insertAdjacentHTML("beforeend", html);
+  }
+
+  /* parallax: cada camada anda numa velocidade diferente ao rolar */
+  const layers = [...document.querySelectorAll(".px")];
+  if (!reduce && layers.length) {
+    let ticking = false;
+    const apply = () => {
+      const vh = innerHeight;
+      layers.forEach(el => {
+        const r = el.parentElement.getBoundingClientRect();
+        const off = (r.top + r.height / 2 - vh / 2) * -parseFloat(el.dataset.speed);
+        const rot = el.dataset.rot ? ` rotate(${parseFloat(el.dataset.rot) + off * 0.004}deg)` : "";
+        el.style.transform = `translate3d(0, ${off.toFixed(1)}px, 0)${rot}` + (el.classList.contains("ghost") ? " rotate(5deg)" : "");
+      });
+      ticking = false;
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }, { passive: true });
+    addEventListener("resize", apply);
+    apply();
   }
 })();
 </script>
