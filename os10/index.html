@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Os 10 da JapaX</title>
+<meta name="description" content="Um grupo fechado de 10 empresas que vão parar de fazer tudo na mão. Por Gabriel Lima, JapaX.">
+<meta property="og:title" content="Os 10 da JapaX">
+<meta property="og:description" content="10 vagas por ciclo. Sistemas, automações e bots sob medida.">
+<meta property="og:image" content="https://japax01.com.br/os10/og.jpg">
+<meta property="og:url" content="https://japax01.com.br/os10/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fira+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --tang:#f2a03d; --teal:#14424a; --teal2:#0e3238; --ink:#1d1a16; --paper:#f6ecd9; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Fira Sans",system-ui,sans-serif;background:var(--teal);color:var(--paper);line-height:1.45;-webkit-font-smoothing:antialiased}
+  .disp{font-family:"Anton",Impact,sans-serif;font-weight:400;line-height:.95;letter-spacing:-.01em}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--tang);outline-offset:3px}
+
+  /* topo */
+  .bar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-weight:600}
+  .bar .brand{font-family:"Anton";font-size:28px;text-decoration:none}
+
+  /* ingresso principal */
+  .hero{padding:24px 0 80px}
+  .ticket{position:relative;background:var(--tang);color:var(--ink);border-radius:26px;padding:40px 30px 0;max-width:620px;margin:0 auto;
+          transform:rotate(-2deg);box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden}
+  .ticket .meta{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:15px}
+  .ticket h1{font-size:clamp(76px,19vw,128px);margin-top:20px}
+  .ticket .lead{font-size:20px;margin-top:20px;max-width:440px}
+  .dots{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+  .dots i{width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);transition:background .25s ease}
+  .dots i.on{background:var(--ink)}
+  .count{margin-top:14px;font-size:18px}
+  .count b{font-family:"Anton";font-weight:400;font-size:26px}
+  .stub{position:relative;margin:34px -30px 0;padding:26px 30px 32px;border-top:4px dashed rgba(29,26,22,.45)}
+  .stub::before,.stub::after{content:"";position:absolute;top:-30px;width:56px;height:56px;border-radius:50%;background:var(--teal)}
+  .stub::before{left:-28px}.stub::after{right:-28px}
+  .btn{display:inline-block;background:var(--ink);color:var(--tang);text-decoration:none;font-family:"Anton";font-size:26px;padding:16px 28px;border-radius:14px}
+  .btn:hover{background:#000}
+  .stub small{display:block;margin-top:12px;font-size:15px}
+
+  /* seções */
+  section.blk{padding:72px 0;border-top:1px solid rgba(246,236,217,.15)}
+  h2.disp{font-size:clamp(46px,9vw,76px)}
+  .sub{font-size:19px;max-width:620px;margin-top:16px;opacity:.9}
+
+  /* mural */
+  .mural{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:36px}
+  .slot{border-radius:16px;padding:18px 16px;min-height:124px;display:flex;flex-direction:column;justify-content:space-between}
+  .slot .n{font-family:"Anton";font-size:34px;line-height:1}
+  .slot.full{background:var(--paper);color:var(--ink)}
+  .slot.full b{font-size:19px;display:block;margin-top:14px;line-height:1.2}
+  .slot.full span{font-size:14px;opacity:.75}
+  .slot.open{border:3px dashed rgba(246,236,217,.45);color:rgba(246,236,217,.8)}
+  .slot.open b{font-size:17px;font-weight:600;margin-top:14px}
+
+  /* lista */
+  .list{list-style:none;margin-top:36px}
+  .list li{padding:20px 0;border-top:2px solid rgba(246,236,217,.25)}
+  .list li:last-child{border-bottom:2px solid rgba(246,236,217,.25)}
+  .list b{font-family:"Anton";font-weight:400;font-size:28px;display:block;line-height:1.1}
+  .list span{font-size:17px;opacity:.85}
+
+  .closing{background:var(--tang);color:var(--ink)}
+  .closing .list li{border-color:rgba(29,26,22,.3)}
+  .closing .sub{opacity:1}
+  .big10{font-size:clamp(180px,40vw,300px);line-height:.82}
+
+  footer{padding:40px 0 60px;font-size:15px;opacity:.75}
+
+  @media (min-width:760px){
+    .ticket{padding:52px 48px 0}
+    .stub{margin:40px -48px 0;padding:30px 48px 38px}
+    .mural{grid-template-columns:repeat(5,1fr);gap:16px}
+    .slot{min-height:150px;padding:20px 18px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  }
+  @media (prefers-reduced-motion:reduce){ .dots i{transition:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<script>
+/* ===================== EDITE AQUI =====================
+   Quando uma empresa confirmar, adicione um item em MEMBROS
+   e publique de novo. O contador e o mural atualizam sozinhos. */
+const CICLO = {
+  nome: "Ciclo de dezembro",
+  fecha: "2026-12-31",        // último dia do ciclo (AAAA-MM-DD)
+  vagas: 10
+};
+const MEMBROS = [
+  // { empresa: "Nome da empresa", segmento: "Contabilidade", entrou: "2026-12-10" },
+];
+const WHATS = "5562985784985";
+/* ===================================================== */
+</script>
+
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="/">JapaX</a>
+    <span id="prazo"></span>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="ticket">
+        <div class="meta"><span>Convite pessoal e intransferível</span><span id="ciclo"></span></div>
+        <h1 class="disp">Os 10<br>da JapaX</h1>
+        <p class="lead">Um grupo fechado de 10 empresas que vão parar de fazer tudo na mão.</p>
+        <div class="dots" id="dots" aria-hidden="true"></div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <div class="stub">
+          <a class="btn" id="cta" href="#">Garantir minha vaga</a>
+          <small>Conversa direta comigo no WhatsApp: (62) 98578-4985</small>
+        </div>
+      </div>
+    </div>
+
+    <section class="blk" id="mural-sec">
+      <h2 class="disp">Mural dos membros</h2>
+      <p class="sub">Quem garante a vaga ganha um lugar aqui. Cada espaço vazio é uma vaga que ainda está aberta.</p>
+      <div class="mural" id="mural"></div>
+    </section>
+
+    <section class="blk">
+      <div class="two">
+        <div>
+          <h2 class="disp">Por que só dez?</h2>
+          <p class="sub">Eu desenvolvo tudo pessoalmente. Não tem estagiário, não tem fila de atendimento, não tem projeto empurrado. Pra entregar bem feito, abro só 10 vagas por ciclo.</p>
+        </div>
+        <ul class="list">
+          <li><b>Robô ou sistema sob medida</b><span>feito pro problema da sua empresa, não um pacote pronto</span></li>
+          <li><b>Diagnóstico grátis antes de tudo</b><span>eu olho seu processo e mostro onde dá pra automatizar</span></li>
+          <li><b>Linha direta comigo</b><span>suporte no WhatsApp, sem ticket e sem robô no meio</span></li>
+          <li><b>Prioridade nos ajustes</b><span>membros passam na frente de qualquer novo pedido</span></li>
+          <li><b>Grupo fechado e selo de membro</b><span>troca entre os 10 empresários do ciclo</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="blk closing" style="margin:0 -22px;padding-left:22px;padding-right:22px;border-radius:28px 28px 0 0">
+      <div class="two">
+        <div>
+          <div class="disp big10">10</div>
+          <p class="sub" id="restam2" style="font-size:22px;font-weight:600"></p>
+        </div>
+        <div>
+          <h2 class="disp">As regras do ciclo</h2>
+          <ul class="list">
+            <li><b>São 10 vagas. Nem uma a mais.</b><span>a 11ª empresa já fica pro próximo ciclo</span></li>
+            <li><b id="regraFecha">Fecha no último dia do ciclo</b><span>ou antes, se as 10 vagas acabarem</span></li>
+            <li><b>Ordem de confirmação</b><span>vale quem confirmar primeiro, não quem pediu primeiro</span></li>
+            <li><b>Ficou de fora? Lista de espera.</b><span>quem está nela tem prioridade no ciclo seguinte</span></li>
+          </ul>
+          <p style="margin-top:32px"><a class="btn" id="cta2" href="#">Garantir minha vaga</a></p>
+        </div>
+      </div>
+      <footer>JapaX por Gabriel Lima, Aparecida de Goiânia (GO). <a href="mailto:gabrieloliveiralima.oficial@gmail.com">gabrieloliveiralima.oficial@gmail.com</a></footer>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  const total = CICLO.vagas, usadas = Math.min(MEMBROS.length, total), restam = total - usadas;
+  const fim = new Date(CICLO.fecha + "T23:59:59-03:00");
+  const dias = Math.ceil((fim - new Date()) / 86400000);
+  const encerrado = restam === 0 || dias < 0;
+  const dataFmt = fim.toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
+
+  document.getElementById("ciclo").textContent = CICLO.nome;
+  document.getElementById("regraFecha").textContent = "Fecha em " + dataFmt;
+  document.getElementById("prazo").textContent =
+    dias < 0 ? "Ciclo encerrado" : dias === 0 ? "Fecha hoje" : dias === 1 ? "Fecha amanhã" : "Fecha em " + dias + " dias";
+
+  const dots = document.getElementById("dots");
+  for (let i = 0; i < total; i++) dots.insertAdjacentHTML("beforeend", "<i></i>");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  [...dots.children].slice(0, usadas).forEach((d, i) => reduce ? d.classList.add("on") : setTimeout(() => d.classList.add("on"), 300 + i * 120));
+
+  const txtRestam = encerrado
+    ? (restam === 0 ? "As 10 vagas foram preenchidas." : "Este ciclo encerrou.")
+    : (restam === 1 ? "Resta 1 vaga de 10." : "Restam " + restam + " vagas de 10.");
+  document.getElementById("count").innerHTML = "<b>" + (encerrado ? "Fechado" : restam) + "</b> " + txtRestam;
+  document.getElementById("restam2").textContent = txtRestam;
+
+  const msg = encerrado
+    ? "Oi Gabriel! Quero entrar na lista de espera dos 10 da JapaX."
+    : "Oi Gabriel! Quero garantir minha vaga nos 10 da JapaX.";
+  const link = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
+  ["cta", "cta2"].forEach(id => {
+    const a = document.getElementById(id);
+    a.href = link; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = encerrado ? "Entrar na lista de espera" : "Garantir minha vaga";
+  });
+
+  const mural = document.getElementById("mural");
+  for (let i = 0; i < total; i++) {
+    const m = MEMBROS[i], n = String(i + 1).padStart(2, "0");
+    mural.insertAdjacentHTML("beforeend", m
+      ? `<div class="slot full"><div class="n">Nº ${n}</div><div><b>${m.empresa}</b><span>${m.segmento || ""}</span></div></div>`
+      : `<div class="slot open"><div class="n">Nº ${n}</div><b>${encerrado ? "Fechada" : "Vaga aberta"}</b></div>`);
+  }
+})();
+</script>
+</body>
+</html>
