@@ -18,95 +18,140 @@
   :root{ --tang:#f2a03d; --teal:#14424a; --teal2:#0e3238; --ink:#1d1a16; --paper:#f6ecd9; }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:"Fira Sans",system-ui,sans-serif;background:var(--teal);color:var(--paper);line-height:1.45;-webkit-font-smoothing:antialiased}
+  body{font-family:"Fira Sans",system-ui,sans-serif;background:var(--teal);color:var(--paper);line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   .disp{font-family:"Anton",Impact,sans-serif;font-weight:400;line-height:.95;letter-spacing:-.01em}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px;position:relative}
   a{color:inherit}
   :focus-visible{outline:3px solid var(--tang);outline-offset:3px}
+  .px{will-change:transform}
 
-  /* topo */
-  .bar{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-weight:600}
-  .bar .brand{font-family:"Anton";font-size:28px;text-decoration:none}
+  /* barra fixa com contador */
+  .bar{position:sticky;top:0;z-index:20;background:rgba(20,66,74,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .bar .in{max-width:1040px;margin:0 auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;font-size:15px}
+  .bar .brand{font-family:"Anton";font-size:26px;text-decoration:none}
+  .bar .mini{display:flex;align-items:center;gap:10px}
+  .bar .mini i{width:9px;height:9px;border-radius:50%;border:2px solid var(--tang);display:inline-block}
+  .bar .mini i.on{background:var(--tang)}
+  .bar .mini span.d{display:flex;gap:3px}
 
-  /* ingresso principal */
-  .hero{padding:24px 0 80px}
-  .ticket{position:relative;background:var(--tang);color:var(--ink);border-radius:26px;padding:40px 30px 0;max-width:620px;margin:0 auto;
-          transform:rotate(-2deg);box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden}
+  /* ===== hero ===== */
+  .hero{position:relative;min-height:112vh;overflow:hidden;padding:40px 22px 120px}
+  .outline10{position:absolute;right:-8vw;top:2vh;font-family:"Anton";font-size:clamp(320px,70vw,720px);line-height:.8;
+             color:transparent;-webkit-text-stroke:2px rgba(242,160,61,.25);pointer-events:none;user-select:none}
+  .stub{position:absolute;width:150px;height:92px;border-radius:14px;background:var(--tang);color:var(--ink);padding:12px 14px;
+        box-shadow:0 18px 30px rgba(0,0,0,.35);font-family:"Anton";font-size:26px;line-height:1;pointer-events:none}
+  .stub small{display:block;font-family:"Fira Sans";font-weight:600;font-size:11px;margin-top:6px}
+  .stub::after{content:"";position:absolute;left:10px;right:10px;bottom:24px;border-top:2px dashed rgba(29,26,22,.4)}
+  .stub.dark{background:var(--teal2);color:var(--paper)}
+  .stub.dark::after{border-color:rgba(246,236,217,.25)}
+  .stub.paper{background:var(--paper)}
+  .stub.sm{transform:scale(.75)}
+  .ghost{position:absolute;left:50%;top:70px;width:min(600px,88vw);height:640px;margin-left:calc(min(600px,88vw) / -2);
+         border-radius:26px;background:var(--teal2);box-shadow:0 30px 60px rgba(0,0,0,.3)}
+  .ghost::after{content:"";position:absolute;left:24px;right:24px;top:66%;border-top:4px dashed rgba(246,236,217,.18)}
+
+  .tilt{perspective:1100px;position:relative;z-index:3}
+  .stub{z-index:2}
+  .stub.front{z-index:5}
+  @media (max-width:759px){ .stub.front{display:none} }
+  .ghost{z-index:1}
+  .ticket{position:relative;background:var(--tang);color:var(--ink);border-radius:26px;padding:40px 30px 0;max-width:600px;margin:30px auto 0;
+          box-shadow:0 40px 80px rgba(0,0,0,.45);overflow:hidden;transform-style:preserve-3d;transition:box-shadow .3s}
+  .ticket .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--sx,30%) var(--sy,20%),rgba(255,255,255,.28),transparent 45%);mix-blend-mode:soft-light}
   .ticket .meta{display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:15px}
-  .ticket h1{font-size:clamp(76px,19vw,128px);margin-top:20px}
+  .ticket h1{font-size:clamp(78px,19vw,128px);margin-top:20px}
   .ticket .lead{font-size:20px;margin-top:20px;max-width:440px}
   .dots{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-  .dots i{width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);transition:background .25s ease}
-  .dots i.on{background:var(--ink)}
+  .dots i{width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);transition:background .25s ease,transform .25s ease}
+  .dots i.on{background:var(--ink);transform:scale(1.08)}
   .count{margin-top:14px;font-size:18px}
   .count b{font-family:"Anton";font-weight:400;font-size:26px}
-  .stub{position:relative;margin:34px -30px 0;padding:26px 30px 32px;border-top:4px dashed rgba(29,26,22,.45)}
-  .stub::before,.stub::after{content:"";position:absolute;top:-30px;width:56px;height:56px;border-radius:50%;background:var(--teal)}
-  .stub::before{left:-28px}.stub::after{right:-28px}
-  .btn{display:inline-block;background:var(--ink);color:var(--tang);text-decoration:none;font-family:"Anton";font-size:26px;padding:16px 28px;border-radius:14px}
-  .btn:hover{background:#000}
-  .stub small{display:block;margin-top:12px;font-size:15px}
+  .tstub{position:relative;margin:34px -30px 0;padding:26px 30px 32px;border-top:4px dashed rgba(29,26,22,.45)}
+  .tstub::before,.tstub::after{content:"";position:absolute;top:-30px;width:56px;height:56px;border-radius:50%;background:var(--teal)}
+  .tstub::before{left:-28px}.tstub::after{right:-28px}
+  .btn{display:inline-block;background:var(--ink);color:var(--tang);text-decoration:none;font-family:"Anton";font-size:26px;padding:16px 28px;border-radius:14px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(1px)}
+  .tstub small{display:block;margin-top:12px;font-size:15px}
+  .scrollhint{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);font-size:14px;opacity:.7;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .scrollhint i{width:2px;height:34px;background:linear-gradient(var(--paper),transparent);animation:drip 1.8s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-  /* seções */
-  section.blk{padding:72px 0;border-top:1px solid rgba(246,236,217,.15)}
-  h2.disp{font-size:clamp(46px,9vw,76px)}
+  /* ===== faixa rolando ===== */
+  .marquee{background:var(--tang);color:var(--ink);overflow:hidden;transform:rotate(-2deg);margin:-30px -20px 0;position:relative;z-index:3;box-shadow:0 14px 30px rgba(0,0,0,.3)}
+  .marquee .track{display:flex;gap:40px;white-space:nowrap;padding:16px 0;font-family:"Anton";font-size:34px;will-change:transform}
+  .marquee .track span{display:flex;align-items:center;gap:40px}
+  .marquee .track span::after{content:"";width:14px;height:14px;border-radius:50%;background:var(--ink)}
+
+  /* ===== seções ===== */
+  section.blk{padding:110px 0}
+  h2.disp{font-size:clamp(48px,10vw,88px)}
   .sub{font-size:19px;max-width:620px;margin-top:16px;opacity:.9}
 
   /* mural */
-  .mural{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:36px}
-  .slot{border-radius:16px;padding:18px 16px;min-height:124px;display:flex;flex-direction:column;justify-content:space-between}
+  .mural{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:44px;perspective:1000px}
+  .slot{border-radius:16px;padding:18px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;position:relative;
+        transform-style:preserve-3d;transition:transform .2s ease}
   .slot .n{font-family:"Anton";font-size:34px;line-height:1;white-space:nowrap}
-  .slot.secret .n{font-size:28px}
-  .slot.full{background:var(--paper);color:var(--ink)}
+  .slot.full{background:var(--paper);color:var(--ink);box-shadow:0 14px 28px rgba(0,0,0,.28)}
   .slot.full b{font-size:19px;display:block;margin-top:14px;line-height:1.2}
   .slot.full span{font-size:14px;opacity:.75}
   .slot.open{border:3px dashed rgba(246,236,217,.45);color:rgba(246,236,217,.8)}
   .slot.open b{font-size:17px;font-weight:600;margin-top:14px}
-
-  /* lista */
-  .list{list-style:none;margin-top:36px}
-  .list li{padding:20px 0;border-top:2px solid rgba(246,236,217,.25)}
-  .list li:last-child{border-bottom:2px solid rgba(246,236,217,.25)}
-  .list b{font-family:"Anton";font-weight:400;font-size:28px;display:block;line-height:1.1}
-  .list span{font-size:17px;opacity:.85}
-
-  .closing{background:var(--tang);color:var(--ink)}
-  .closing .list li{border-color:rgba(29,26,22,.3)}
-  .closing .sub{opacity:1}
-  .big10{font-size:clamp(180px,40vw,300px);line-height:.82}
-
-  footer{padding:40px 0 60px;font-size:15px;opacity:.75}
-
-  /* parallax */
-  body{overflow-x:hidden}
-  .hero{position:relative;overflow:hidden;margin:0 -22px;padding-left:22px;padding-right:22px}
-  .px{will-change:transform}
-  .ghost{position:absolute;left:50%;top:40px;width:min(620px,92%);height:88%;margin-left:calc(min(620px,92%) / -2);
-         border-radius:26px;background:var(--teal2);transform:rotate(5deg);z-index:0}
-  .ghost::after{content:"";position:absolute;left:24px;right:24px;top:62%;border-top:4px dashed rgba(246,236,217,.18)}
-  .outline10{position:absolute;right:-4vw;top:-20px;font-family:"Anton";font-size:clamp(260px,55vw,560px);line-height:.8;
-             color:transparent;-webkit-text-stroke:2px rgba(242,160,61,.22);z-index:0;pointer-events:none;user-select:none}
-  .hero .ticket{z-index:1}
-  .mural-wrap{position:relative}
-
-  /* membro confidencial */
-  .slot.secret{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+  .slot.secret{background:var(--ink);color:var(--paper);box-shadow:0 14px 28px rgba(0,0,0,.28)}
+  .slot.secret .head{display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .slot.secret .n{font-size:28px}
+  .slot.secret .seal{transform:rotate(8deg);border:2px solid var(--tang);color:var(--tang);font-family:"Anton";font-size:12px;letter-spacing:.05em;padding:2px 6px;border-radius:5px;white-space:nowrap}
   .slot.secret .bars{margin-top:14px;display:flex;flex-direction:column;gap:7px}
   .slot.secret .bars i{display:block;height:14px;border-radius:3px;background:rgba(246,236,217,.85)}
   .slot.secret .bars i:nth-child(2){width:62%}
   .slot.secret span{font-size:14px;opacity:.75;margin-top:8px;display:block}
-  .slot.secret .head{display:flex;justify-content:space-between;align-items:center;gap:6px}
-  .slot.secret .seal{transform:rotate(8deg);border:2px solid var(--tang);color:var(--tang);
-                     font-family:"Anton";font-size:12px;letter-spacing:.05em;padding:2px 6px;border-radius:5px;white-space:nowrap}
+  /* distribuição das cartas */
+  .deal .slot{opacity:0;transform:translateY(80px) rotate(var(--r,-8deg)) scale(.9)}
+  .deal.in .slot{opacity:1;transform:none;transition:transform .7s cubic-bezier(.2,.8,.2,1.1),opacity .5s;transition-delay:calc(var(--i) * 70ms)}
+
+  /* benefícios: cartas que entram */
+  .two{display:grid;gap:40px}
+  .sticky-col{position:relative}
+  .cards{display:grid;gap:18px;margin-top:10px}
+  .card{background:var(--paper);color:var(--ink);border-radius:20px;padding:26px 24px;box-shadow:0 18px 36px rgba(0,0,0,.3);position:relative;overflow:hidden}
+  .card b{font-family:"Anton";font-weight:400;font-size:30px;display:block;line-height:1.05}
+  .card span{display:block;margin-top:8px;font-size:17px;opacity:.85}
+  .card::after{content:"";position:absolute;right:-28px;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;background:var(--teal)}
+  .reveal{opacity:0;transform:translateX(var(--from,60px)) rotate(var(--r,3deg))}
+  .reveal.in{opacity:1;transform:none;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s}
+
+  /* regras: cartas empilhando */
+  .closing{background:var(--tang);color:var(--ink);border-radius:32px 32px 0 0;margin-top:40px}
+  .closing .wrap{padding-top:90px}
+  .big10{font-size:clamp(200px,48vw,380px);line-height:.8}
+  .stack{margin-top:40px;position:relative}
+  .rule{position:sticky;top:calc(84px + var(--i) * 22px);background:var(--teal);color:var(--paper);border-radius:22px;padding:30px 26px 34px;
+        margin-bottom:28px;box-shadow:0 -10px 30px rgba(0,0,0,.25);min-height:190px;overflow:hidden}
+  .rule .tag{font-family:"Anton";font-size:18px;color:var(--tang)}
+  .rule b{font-family:"Anton";font-weight:400;font-size:clamp(32px,7vw,46px);display:block;line-height:1.02;margin-top:8px}
+  .rule span{display:block;margin-top:10px;font-size:18px;opacity:.85}
+  .rule::before,.rule::after{content:"";position:absolute;bottom:56px;width:44px;height:44px;border-radius:50%;background:var(--tang)}
+  .rule::before{left:-22px}.rule::after{right:-22px}
+  .final{padding:60px 0 30px}
+  footer{padding:30px 0 60px;font-size:15px;opacity:.8}
 
   @media (min-width:760px){
     .ticket{padding:52px 48px 0}
-    .stub{margin:40px -48px 0;padding:30px 48px 38px}
+    .tstub{margin:40px -48px 0;padding:30px 48px 38px}
     .mural{grid-template-columns:repeat(5,1fr);gap:16px}
-    .slot{min-height:150px;padding:20px 18px}
-    .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+    .slot{min-height:160px;padding:20px 18px}
+    .two{grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+    .sticky-col{position:sticky;top:110px}
+    .stub{width:190px;height:116px;font-size:34px}
   }
-  @media (prefers-reduced-motion:reduce){ .dots i{transition:none} html{scroll-behavior:auto} .px{transform:none!important} }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .px{transform:none!important}
+    .deal .slot,.reveal{opacity:1!important;transform:none!important;transition:none!important}
+    .scrollhint i{animation:none}
+    .marquee .track{transform:none!important}
+  }
 </style>
 </head>
 <body>
@@ -128,72 +173,90 @@ const WHATS = "5562984216704";
 /* ===================================================== */
 </script>
 
-<div class="wrap">
-  <header class="bar">
+<header class="bar">
+  <div class="in">
     <a class="brand" href="/">JapaX</a>
-    <span id="prazo"></span>
-  </header>
+    <div class="mini"><span class="d" id="miniDots" aria-hidden="true"></span><span id="prazo"></span></div>
+  </div>
+</header>
 
-  <main>
-    <div class="hero">
-      <div class="outline10 px" data-speed="-0.18" aria-hidden="true">10</div>
-      <div class="ghost px" data-speed="0.32" aria-hidden="true"></div>
-      <div class="ticket px" data-speed="0.12" data-rot="-2">
+<main>
+  <!-- HERO com várias camadas -->
+  <div class="hero" id="hero">
+    <div class="outline10 px" data-speed="-0.45" data-drift="0" aria-hidden="true">10</div>
+
+    <div class="stub dark px" data-speed="0.75" data-rot="-14" style="left:4%;top:9%" aria-hidden="true">Nº 07<small>vaga</small></div>
+    <div class="stub px" data-speed="-0.55" data-rot="11" style="right:5%;top:14%" aria-hidden="true">Nº 03<small>membro</small></div>
+    <div class="stub paper px front" data-speed="0.95" data-rot="8" style="left:8%;top:46%" aria-hidden="true">Nº 09<small>vaga</small></div>
+    <div class="stub dark px front" data-speed="-0.8" data-rot="-9" style="right:8%;top:64%" aria-hidden="true">Nº 05<small>vaga</small></div>
+    <div class="stub px sm" data-speed="1.2" data-rot="20" style="left:22%;top:86%" aria-hidden="true">Nº 10<small>última</small></div>
+    <div class="stub paper px sm" data-speed="-1.05" data-rot="-18" style="right:18%;top:88%" aria-hidden="true">Nº 01<small>membro</small></div>
+
+    <div class="ghost px" data-speed="0.42" data-rot="6" aria-hidden="true"></div>
+
+    <div class="tilt px" data-speed="0.18">
+      <div class="ticket" id="ticket">
+        <div class="shine"></div>
         <div class="meta"><span>Convite pessoal e intransferível</span><span id="ciclo"></span></div>
         <h1 class="disp">Os 10<br>da JapaX</h1>
         <p class="lead">Um grupo fechado de 10 empresas que vão parar de fazer tudo na mão.</p>
         <div class="dots" id="dots" aria-hidden="true"></div>
         <p class="count" id="count" aria-live="polite"></p>
-        <div class="stub">
-          <a class="btn" id="cta" href="#">Garantir minha vaga</a>
+        <div class="tstub">
+          <a class="btn cta" href="#">Garantir minha vaga</a>
           <small>WhatsApp oficial da JapaX: (62) 98421-6704</small>
         </div>
       </div>
     </div>
+    <div class="scrollhint" aria-hidden="true">role pra ver o mural<i></i></div>
+  </div>
 
-    <section class="blk" id="mural-sec">
+  <div class="marquee" aria-hidden="true">
+    <div class="track" id="track"></div>
+  </div>
+
+  <div class="wrap">
+    <section class="blk">
       <h2 class="disp">Mural dos membros</h2>
-      <p class="sub">Quem garante a vaga ganha um lugar aqui. Cada espaço vazio é uma vaga que ainda está aberta.</p>
-      <div class="mural" id="mural"></div>
+      <p class="sub">Quem garante a vaga ganha um lugar aqui. Cada espaço pontilhado é uma vaga que ainda está aberta.</p>
+      <div class="mural deal" id="mural"></div>
     </section>
 
     <section class="blk">
       <div class="two">
-        <div>
+        <div class="sticky-col">
           <h2 class="disp">Por que só dez?</h2>
           <p class="sub">Eu desenvolvo tudo pessoalmente. Não tem estagiário, não tem fila de atendimento, não tem projeto empurrado. Pra entregar bem feito, abro só 10 vagas por ciclo.</p>
         </div>
-        <ul class="list">
-          <li><b>Robô ou sistema sob medida</b><span>feito pro problema da sua empresa, não um pacote pronto</span></li>
-          <li><b>Diagnóstico grátis antes de tudo</b><span>eu olho seu processo e mostro onde dá pra automatizar</span></li>
-          <li><b>Linha direta comigo</b><span>suporte no WhatsApp, sem ticket e sem robô no meio</span></li>
-          <li><b>Prioridade nos ajustes</b><span>membros passam na frente de qualquer novo pedido</span></li>
-          <li><b>Grupo fechado e selo de membro</b><span>troca entre os 10 empresários do ciclo</span></li>
-        </ul>
+        <div class="cards">
+          <div class="card reveal" style="--from:70px;--r:4deg"><b>Robô ou sistema sob medida</b><span>feito pro problema da sua empresa, não um pacote pronto</span></div>
+          <div class="card reveal" style="--from:-70px;--r:-4deg"><b>Diagnóstico grátis antes de tudo</b><span>eu olho seu processo e mostro onde dá pra automatizar</span></div>
+          <div class="card reveal" style="--from:70px;--r:3deg"><b>Linha direta comigo</b><span>suporte no WhatsApp, sem ticket e sem robô no meio</span></div>
+          <div class="card reveal" style="--from:-70px;--r:-3deg"><b>Prioridade nos ajustes</b><span>membros passam na frente de qualquer novo pedido</span></div>
+          <div class="card reveal" style="--from:70px;--r:4deg"><b>Grupo fechado e selo de membro</b><span>troca entre os 10 empresários do ciclo</span></div>
+        </div>
       </div>
     </section>
+  </div>
 
-    <section class="blk closing" style="margin:0 -22px;padding-left:22px;padding-right:22px;border-radius:28px 28px 0 0">
-      <div class="two">
-        <div>
-          <div class="disp big10 px" data-speed="-0.12">10</div>
-          <p class="sub" id="restam2" style="font-size:22px;font-weight:600"></p>
-        </div>
-        <div>
-          <h2 class="disp">As regras do ciclo</h2>
-          <ul class="list">
-            <li><b>São 10 vagas. Nem uma a mais.</b><span>a 11ª empresa já fica pro próximo ciclo</span></li>
-            <li><b id="regraFecha">Fecha no último dia do ciclo</b><span>ou antes, se as 10 vagas acabarem</span></li>
-            <li><b>Ordem de confirmação</b><span>vale quem confirmar primeiro, não quem pediu primeiro</span></li>
-            <li><b>Ficou de fora? Lista de espera.</b><span>quem está nela tem prioridade no ciclo seguinte</span></li>
-          </ul>
-          <p style="margin-top:32px"><a class="btn" id="cta2" href="#">Garantir minha vaga</a></p>
-        </div>
+  <section class="closing">
+    <div class="wrap">
+      <div class="disp big10">10</div>
+      <p class="sub" id="restam2" style="font-size:22px;font-weight:600;opacity:1"></p>
+      <h2 class="disp" style="margin-top:50px">As regras do ciclo</h2>
+      <div class="stack">
+        <div class="rule" style="--i:0"><div class="tag">Regra 1</div><b>São 10 vagas. Nem uma a mais.</b><span>a 11ª empresa já fica pro próximo ciclo</span></div>
+        <div class="rule" style="--i:1"><div class="tag">Regra 2</div><b id="regraFecha">Fecha no último dia do ciclo</b><span>ou antes, se as 10 vagas acabarem</span></div>
+        <div class="rule" style="--i:2"><div class="tag">Regra 3</div><b>Vale quem confirmar primeiro</b><span>não quem pediu primeiro</span></div>
+        <div class="rule" style="--i:3"><div class="tag">Regra 4</div><b>Ficou de fora? Lista de espera.</b><span>quem está nela tem prioridade no ciclo seguinte</span></div>
+      </div>
+      <div class="final">
+        <a class="btn cta" href="#">Garantir minha vaga</a>
       </div>
       <footer>JapaX por Gabriel Lima, Aparecida de Goiânia (GO). <a href="mailto:gabriel@japax01.com.br">gabriel@japax01.com.br</a></footer>
-    </section>
-  </main>
-</div>
+    </div>
+  </section>
+</main>
 
 <script>
 (function(){
@@ -202,62 +265,109 @@ const WHATS = "5562984216704";
   const dias = Math.ceil((fim - new Date()) / 86400000);
   const encerrado = restam === 0 || dias < 0;
   const dataFmt = fim.toLocaleDateString("pt-BR", { day: "numeric", month: "long" });
-
-  document.getElementById("ciclo").textContent = CICLO.nome;
-  document.getElementById("regraFecha").textContent = "Fecha em " + dataFmt;
-  document.getElementById("prazo").textContent =
-    dias < 0 ? "Ciclo encerrado" : dias === 0 ? "Fecha hoje" : dias === 1 ? "Fecha amanhã" : "Fecha em " + dias + " dias";
-
-  const dots = document.getElementById("dots");
-  for (let i = 0; i < total; i++) dots.insertAdjacentHTML("beforeend", "<i></i>");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  [...dots.children].slice(0, usadas).forEach((d, i) => reduce ? d.classList.add("on") : setTimeout(() => d.classList.add("on"), 300 + i * 120));
+  const $ = id => document.getElementById(id);
+
+  $("ciclo").textContent = CICLO.nome;
+  $("regraFecha").textContent = "Fecha em " + dataFmt;
+  $("prazo").textContent = dias < 0 ? "Ciclo encerrado" : dias === 0 ? "Fecha hoje" : dias === 1 ? "Fecha amanhã" : "Fecha em " + dias + " dias";
+
+  /* bolinhas */
+  for (let i = 0; i < total; i++) {
+    $("dots").insertAdjacentHTML("beforeend", "<i></i>");
+    $("miniDots").insertAdjacentHTML("beforeend", `<i class="${i < usadas ? "on" : ""}"></i>`);
+  }
+  [...$("dots").children].slice(0, usadas).forEach((d, i) => reduce ? d.classList.add("on") : setTimeout(() => d.classList.add("on"), 400 + i * 140));
 
   const txtRestam = encerrado
     ? (restam === 0 ? "As 10 vagas foram preenchidas." : "Este ciclo encerrou.")
     : (restam === 1 ? "Resta 1 vaga de 10." : "Restam " + restam + " vagas de 10.");
-  document.getElementById("count").innerHTML = "<b>" + (encerrado ? "Fechado" : restam) + "</b> " + txtRestam;
-  document.getElementById("restam2").textContent = txtRestam;
+  $("count").innerHTML = "<b>" + (encerrado ? "Fechado" : restam) + "</b> " + txtRestam;
+  $("restam2").textContent = txtRestam;
 
-  const msg = encerrado
-    ? "Oi Gabriel! Quero entrar na lista de espera dos 10 da JapaX."
-    : "Oi Gabriel! Quero garantir minha vaga nos 10 da JapaX.";
+  /* botões do WhatsApp */
+  const msg = encerrado ? "Oi Gabriel! Quero entrar na lista de espera dos 10 da JapaX." : "Oi Gabriel! Quero garantir minha vaga nos 10 da JapaX.";
   const link = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg);
-  ["cta", "cta2"].forEach(id => {
-    const a = document.getElementById(id);
+  document.querySelectorAll(".cta").forEach(a => {
     a.href = link; a.target = "_blank"; a.rel = "noopener";
     a.textContent = encerrado ? "Entrar na lista de espera" : "Garantir minha vaga";
   });
 
-  const mural = document.getElementById("mural");
+  /* faixa rolando */
+  const itens = encerrado ? ["Ciclo fechado", "Entre na lista de espera"] : [`Restam ${restam} de 10`, $("prazo").textContent, "Convite pessoal e intransferível"];
+  $("track").innerHTML = Array.from({ length: 6 }, () => itens.map(t => `<span>${t}</span>`).join("")).join("");
+
+  /* mural */
+  const esc = t => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const mural = $("mural");
   for (let i = 0; i < total; i++) {
     const m = MEMBROS[i], n = String(i + 1).padStart(2, "0");
-    const esc = t => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const st = `style="--i:${i};--r:${(i % 2 ? 1 : -1) * (6 + (i * 3) % 7)}deg"`;
     let html;
-    if (!m) html = `<div class="slot open"><div class="n">Nº ${n}</div><b>${encerrado ? "Fechada" : "Vaga aberta"}</b></div>`;
-    else if (m.confidencial) html = `<div class="slot secret" aria-label="Membro nº ${n}, empresa confidencial"><div class="head"><div class="n">Nº ${n}</div><div class="seal">Confidencial</div></div><div><div class="bars" aria-hidden="true"><i></i><i></i></div><span>${esc(m.segmento) || "Empresa confidencial"}</span></div></div>`;
-    else html = `<div class="slot full"><div class="n">Nº ${n}</div><div><b>${esc(m.empresa)}</b><span>${esc(m.segmento)}</span></div></div>`;
+    if (!m) html = `<div class="slot open" ${st}><div class="n">Nº ${n}</div><b>${encerrado ? "Fechada" : "Vaga aberta"}</b></div>`;
+    else if (m.confidencial) html = `<div class="slot secret" ${st} aria-label="Membro nº ${n}, empresa confidencial"><div class="head"><div class="n">Nº ${n}</div><div class="seal">Confidencial</div></div><div><div class="bars" aria-hidden="true"><i></i><i></i></div><span>${esc(m.segmento) || "Empresa confidencial"}</span></div></div>`;
+    else html = `<div class="slot full" ${st}><div class="n">Nº ${n}</div><div><b>${esc(m.empresa)}</b><span>${esc(m.segmento)}</span></div></div>`;
     mural.insertAdjacentHTML("beforeend", html);
   }
 
-  /* parallax: cada camada anda numa velocidade diferente ao rolar */
+  if (reduce) return;
+
+  /* cartas entrando quando aparecem na tela */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.18 });
+  document.querySelectorAll(".deal, .reveal").forEach(el => io.observe(el));
+
+  /* parallax: camadas em velocidades diferentes, com giro */
   const layers = [...document.querySelectorAll(".px")];
-  if (!reduce && layers.length) {
-    let ticking = false;
-    const apply = () => {
-      const vh = innerHeight;
-      layers.forEach(el => {
-        const r = el.parentElement.getBoundingClientRect();
-        const off = (r.top + r.height / 2 - vh / 2) * -parseFloat(el.dataset.speed);
-        const rot = el.dataset.rot ? ` rotate(${parseFloat(el.dataset.rot) + off * 0.004}deg)` : "";
-        el.style.transform = `translate3d(0, ${off.toFixed(1)}px, 0)${rot}` + (el.classList.contains("ghost") ? " rotate(5deg)" : "");
-      });
-      ticking = false;
-    };
-    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }, { passive: true });
-    addEventListener("resize", apply);
-    apply();
-  }
+  const track = $("track");
+  let ticking = false;
+  const apply = () => {
+    const y = scrollY, vh = innerHeight;
+    layers.forEach(el => {
+      const box = el.closest(".hero") || el.parentElement;
+      const r = box.getBoundingClientRect();
+      const base = el.closest(".hero") ? -r.top : (r.top + r.height / 2 - vh / 2) * -1;
+      const off = base * parseFloat(el.dataset.speed);
+      const rot = el.dataset.rot ? parseFloat(el.dataset.rot) + base * 0.02 * Math.sign(parseFloat(el.dataset.speed)) : 0;
+      el.style.transform = `translate3d(0,${off.toFixed(1)}px,0)` + (el.dataset.rot ? ` rotate(${rot.toFixed(2)}deg)` : "") + (el.classList.contains("sm") ? " scale(.75)" : "");
+    });
+    track.style.transform = `translate3d(${(-y * 0.6) % 1600}px,0,0)`;
+    ticking = false;
+  };
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(apply); } }, { passive: true });
+  addEventListener("resize", apply);
+  apply();
+
+  /* ingresso inclina seguindo o dedo ou o mouse */
+  const tk = $("ticket");
+  const tilt = (x, y) => {
+    const r = tk.getBoundingClientRect();
+    const px = (x - r.left) / r.width - .5, py = (y - r.top) / r.height - .5;
+    tk.style.transform = `rotateY(${(px * 14).toFixed(2)}deg) rotateX(${(-py * 12).toFixed(2)}deg) rotate(-2deg)`;
+    tk.style.setProperty("--sx", (px + .5) * 100 + "%"); tk.style.setProperty("--sy", (py + .5) * 100 + "%");
+  };
+  const rest = () => { tk.style.transform = "rotate(-2deg)"; };
+  rest();
+  tk.addEventListener("pointermove", e => tilt(e.clientX, e.clientY));
+  tk.addEventListener("pointerleave", rest);
+  /* no celular, inclina com o giroscópio quando disponível */
+  addEventListener("deviceorientation", e => {
+    if (e.gamma == null) return;
+    const gx = Math.max(-20, Math.min(20, e.gamma)) / 20, gy = Math.max(-20, Math.min(20, (e.beta || 45) - 45)) / 20;
+    tk.style.transform = `rotateY(${(gx * 10).toFixed(2)}deg) rotateX(${(-gy * 8).toFixed(2)}deg) rotate(-2deg)`;
+    tk.style.setProperty("--sx", (gx * 50 + 50) + "%"); tk.style.setProperty("--sy", (gy * 50 + 50) + "%");
+  }, { passive: true });
+
+  /* cartas do mural inclinam no toque */
+  mural.querySelectorAll(".slot").forEach(s => {
+    s.addEventListener("pointermove", e => {
+      if (!mural.classList.contains("in")) return;
+      const r = s.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      s.style.transition = "transform .08s"; s.style.transform = `rotateY(${px * 18}deg) rotateX(${-py * 18}deg) translateZ(10px)`;
+    });
+    s.addEventListener("pointerleave", () => { s.style.transition = ""; s.style.transform = ""; });
+  });
 })();
 </script>
 </body>
